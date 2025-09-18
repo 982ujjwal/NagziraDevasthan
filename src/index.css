@@ -1,0 +1,527 @@
+/* --- src/index.css --- */
+
+/* 1. Google Fonts & Root Variables */
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Montserrat:wght@400;500;700&display=swap');
+
+:root {
+  --primary-color: #E67E22; /* A rich, earthy Saffron */
+  --secondary-color: #34495E; /* A deep, slate blue for text */
+  --accent-color: #16A085; /* A calming teal for accents */
+  --bg-color: #f9f6f2; /* A warm, off-white background */
+  --light-gray: #ecf0f1;
+  --dark-gray: #2c3e50;
+
+  --font-heading: 'Merriweather', serif;
+  --font-body: 'Montserrat', sans-serif;
+  --shadow: 0 10px 20px rgba(0,0,0,0.1);
+  --shadow-sm: 0 4px 10px rgba(0,0,0,0.07);
+}
+
+/* 2. General Body Styling */
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background-color: var(--bg-color);
+  color: var(--secondary-color);
+  line-height: 1.7;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--dark-gray);
+  font-weight: 700;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2.8rem;
+  margin-bottom: 1rem;
+  color: var(--secondary-color);
+  position: relative;
+  padding-bottom: 1rem;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background: var(--primary-color);
+  border-radius: 2px;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* 3. Header & Navigation */
+.header {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header-title {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  font-weight: bold;
+  text-decoration: none;
+  color: var(--primary-color);
+}
+
+.nav-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--secondary-color);
+  font-weight: 500;
+  font-size: 1rem;
+  transition: color 0.3s;
+  padding-bottom: 5px;
+  border-bottom: 2px solid transparent;
+}
+
+.nav-links a:hover, .nav-links a.active {
+  color: var(--primary-color);
+  border-bottom: 2px solid var(--primary-color);
+}
+
+
+/* 4. Hero Section & Slider */
+.hero-section {
+    position: relative;
+    color: white;
+    text-align: center;
+}
+
+.hero-slider .slick-slide img {
+  width: 100%;
+  height: 90vh;
+  object-fit: cover;
+  filter: brightness(0.6);
+}
+
+.hero-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80%;
+}
+
+.hero-content h1 {
+  font-size: 4rem;
+  color: white;
+  margin-bottom: 1rem;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+}
+
+.hero-content p {
+  font-size: 1.2rem;
+  max-width: 600px;
+  margin: 0 auto 2rem;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.7);
+}
+
+.cta-button {
+  background: var(--primary-color);
+  color: white;
+  padding: 1rem 2.5rem;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.1rem;
+  transition: background 0.3s, transform 0.3s;
+  box-shadow: var(--shadow);
+}
+
+.cta-button:hover {
+  background: #d35400;
+  transform: translateY(-3px);
+}
+
+
+/* 5. Card & Grid Layout */
+.attractions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.attraction-card {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 2rem;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.3s, box-shadow 0.3s;
+  border-top: 5px solid var(--primary-color);
+}
+
+.attraction-card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow);
+}
+
+.attraction-card .icon {
+  font-size: 4rem;
+  color: var(--primary-color);
+  margin-bottom: 1rem;
+}
+
+.attraction-card h3 {
+  font-size: 1.5rem;
+  color: var(--secondary-color);
+}
+
+/* 6. Footer */
+.footer {
+  background-color: var(--dark-gray);
+  color: var(--light-gray);
+  text-align: center;
+  padding: 3rem 1rem;
+  margin-top: 3rem;
+}
+.footer p {
+    margin: 0;
+}
+
+/* 7. Responsive Design */
+@media (max-width: 768px) {
+  .hero-content h1 {
+    font-size: 2.5rem;
+  }
+  .hero-slider .slick-slide img {
+    height: 70vh;
+  }
+  .section-title {
+    font-size: 2rem;
+  }
+  .nav-links {
+    /* In a real app, you'd hide this and show a hamburger menu */
+    display: none; 
+  }
+}
+/* --- Add this to the end of src/index.css --- */
+
+/* 11. Page Header Style */
+.page-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+.page-header h1 {
+  font-size: 3rem;
+  color: var(--dark-gray);
+}
+.page-header p {
+  font-size: 1.1rem;
+  max-width: 800px;
+  margin: 1rem auto 0;
+  color: var(--secondary-color);
+}
+
+
+/* 12. Interactive Tabs for Temples Page */
+.tabs-container {
+  width: 100%;
+  background: white;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+}
+
+.tab-list {
+  display: flex;
+  border-bottom: 2px solid var(--light-gray);
+  margin-bottom: 2rem;
+}
+
+.tab {
+  padding: 1rem 1.5rem;
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--secondary-color);
+  position: relative;
+  transition: color 0.3s;
+}
+.tab::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--primary-color);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+.tab.active {
+  color: var(--primary-color);
+}
+.tab.active::after {
+  transform: scaleX(1);
+}
+
+.tab-content {
+  display: flex;
+  gap: 2rem;
+  animation: fadeIn 0.5s ease;
+}
+
+.tab-content-image {
+  flex: 1 1 45%;
+}
+.tab-content-image img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.tab-content-details {
+  flex: 1 1 55%;
+}
+.tab-content-details h3 {
+  font-size: 1.8rem;
+  color: var(--primary-color);
+  margin-top: 0;
+}
+
+
+/* 13. Vertical Timeline for Events Page */
+.timeline-container {
+  position: relative;
+  max-width: 900px;
+  margin: 3rem auto;
+}
+
+.timeline-container::after {
+  content: '';
+  position: absolute;
+  width: 4px;
+  background-color: var(--primary-color);
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  margin-left: -2px;
+  border-radius: 2px;
+}
+
+.timeline-item {
+  padding: 10px 40px;
+  position: relative;
+  width: 50%;
+}
+.timeline-item:nth-child(odd) {
+  left: 0;
+  padding-right: 60px; /* Space for the dot */
+  text-align: right;
+}
+.timeline-item:nth-child(even) {
+  left: 50%;
+  padding-left: 60px; /* Space for the dot */
+}
+
+.timeline-dot {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  right: -10px;
+  background-color: white;
+  border: 4px solid var(--primary-color);
+  top: 25px;
+  border-radius: 50%;
+  z-index: 1;
+}
+.timeline-item:nth-child(even) .timeline-dot {
+  left: -10px;
+}
+
+.timeline-content {
+  padding: 20px 30px;
+  background-color: white;
+  position: relative;
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm);
+   z-index: 1;
+}
+
+.timeline-content h2 {
+  margin-top: 0;
+  font-size: 1.8rem;
+  color: var(--primary-color);
+}
+
+/* 14. Keyframes & Responsive Adjustments */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+  .timeline-container::after {
+    left: 20px;
+  }
+  .timeline-item {
+    width: 100%;
+    padding-left: 50px;
+    padding-right: 20px;
+  }
+  .timeline-item:nth-child(odd), .timeline-item:nth-child(even) {
+    left: 0;
+    text-align: left;
+  }
+  .timeline-dot {
+    left: 10px;
+  }
+  .tab-content {
+    flex-direction: column;
+  }
+}
+/* 15. Trust Page Styles */
+/* --- Add this to the end of src/index.css --- */
+
+/* 15. Trust Page Styles */
+.members-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.member-card {
+  background: white;
+  padding: 2rem;
+  text-align: center;
+  border-radius: 10px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.member-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow);
+}
+
+.member-card .icon {
+  font-size: 5rem;
+  color: var(--light-gray);
+  margin-bottom: 1rem;
+}
+
+.member-card h3 {
+  margin: 0;
+  font-size: 1.4rem;
+  color: var(--secondary-color);
+}
+
+.member-card p {
+  margin-top: 0.25rem;
+  font-size: 1rem;
+  color: var(--primary-color);
+  font-weight: bold;
+}
+
+/* 16. Donate Page Styles */
+.donate-container {
+  background: white;
+  padding: 3rem;
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  max-width: 800px;
+  margin: 2rem auto;
+  text-align: center;
+}
+
+.qr-code-wrapper {
+  margin-bottom: 2rem;
+}
+
+.qr-code-wrapper img {
+  max-width: 300px;
+  width: 100%;
+  border: 5px solid var(--light-gray);
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.donate-container h3 {
+    color: var(--primary-color);
+    font-size: 1.5rem;
+}
+
+.bank-details {
+  margin-top: 3rem;
+  text-align: left;
+  border-top: 1px solid var(--light-gray);
+  padding-top: 2rem;
+}
+.bank-details p {
+    margin: 0.5rem 0;
+}
+
+/* 17. Hamburger Menu Styles */
+.mobile-menu-icon {
+  display: none; 
+  font-size: 1.8rem;
+  color: var(--secondary-color);
+  cursor: pointer;
+  z-index: 1001; 
+}
+
+
+/* 18. Responsive Navigation (Main Logic) */
+@media (max-width: 992px) { 
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: -100%; 
+    width: 70%;
+    height: 100vh;
+    padding-top: 6rem;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    transition: right 0.4s ease-in-out;
+  }
+
+  .nav-links.active {
+    right: 0; 
+  }
+
+  .nav-links a {
+    font-size: 1.5rem; 
+  }
+
+  .mobile-menu-icon {
+    display: block; 
+  }
+}
